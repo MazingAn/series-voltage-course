@@ -1,0 +1,161 @@
+{
+  "lesson": "series-voltage",
+  "locale": "zh-CN",
+  "generator": "IndexTTS 2.5",
+  "voice": "teacher-01",
+  "profile": {
+    "pipeline": 1,
+    "generator": "IndexTTS 2.5",
+    "locale": "zh-CN",
+    "referenceSHA256": "8702467b9b3c83a16bead578e131c4388b3ef82aeff861bd336e622a9ae8a511",
+    "configSHA256": "18adf417be3e8f5e2e48e30f7420c719170a6870619436250f360d626877870e",
+    "localModelMetadataSHA256": "e3a761a6d61664c120f9d02eaad56435c0e130c1e7e7d73322374b6f61edbccd",
+    "inferenceCodeSHA256": "cffd1c7f1d809cd564e808570b17b3af3a1a75ba8d363de5c8fe3c089877a2d7",
+    "durationFactor": 1.05,
+    "emotion": null,
+    "intervalSilence": 350,
+    "bf16": false,
+    "cudaKernel": false,
+    "encoding": "mono 24kHz MP3 64kbps; loudnorm I=-19 TP=-2 LRA=9",
+    "device": "cpu"
+  },
+  "clips": [
+    {
+      "id": "specimen",
+      "text": "看白色的瓷体。左边伸出一根金属引脚，右边也有一根。测这只电阻的电压，两支表笔要分别接到它的两端。",
+      "file": "specimen.mp3",
+      "sha256": "1ce285777273cf525a9579656cac083e4c8e45fa0deda857e47251b23ed9357e",
+      "bytes": 75500,
+      "duration": 9.346
+    },
+    {
+      "id": "trace-left",
+      "text": "先看电阻乙。沿着它左边的引脚向左走，遇到的接点叫作 B 点。",
+      "file": "trace-left.mp3",
+      "sha256": "7c1afca9424a96fe0758ac6355bd01c9d3c0e16c0f37b0ac090f94800a132218",
+      "bytes": 48428,
+      "duration": 5.966,
+      "editing": "Removed a repeated spoken letter at the end of the cue before MP3 encoding."
+    },
+    {
+      "id": "trace-right",
+      "text": "再沿着乙右边的引脚向右走，就来到 C 点。把电压表接在刚才找到的两个点之间，测到的就是乙两端的电压。",
+      "file": "trace-right.mp3",
+      "sha256": "35019858c4ec54ab0a98769f556efe89cb59a86f63193c40780c0c512d87fdad",
+      "bytes": 73196,
+      "duration": 9.056
+    },
+    {
+      "id": "locate",
+      "text": "轮到你了。先找到电阻甲，再从它的两根引脚分别往外走。请在图上点出甲的两个接点。",
+      "file": "locate.mp3",
+      "sha256": "4262356e39e72f7246b0c97a43b5fd5703d7aef953024a9df5a1c81b73dbe12e",
+      "bytes": 67436,
+      "duration": 8.336
+    },
+    {
+      "id": "wire",
+      "text": "先断开开关，再拖动表笔。沿线路辨认方向，红表笔接被测电阻靠电源正极的一端，黑表笔接另一端。",
+      "file": "wire.mp3",
+      "sha256": "1ff8f1f5c3d2fa6ab5f6934a5c8a057476d0dae2b209388a992132952938e0e4",
+      "bytes": 79532,
+      "duration": 9.845
+    },
+    {
+      "id": "read",
+      "text": "这里用的是三伏量程，最小一格是零点一伏。等指针停稳，从零开始数格，再记下读数。",
+      "file": "read.mp3",
+      "sha256": "b09e7c72786dae5a5ebc93a9e259c6742480973232375153732925c99ebf2b21",
+      "bytes": 62060,
+      "duration": 7.663
+    },
+    {
+      "id": "measure-b",
+      "text": "现在来测乙。先断开开关，找出乙的两端，再把两支表笔移过去。",
+      "file": "measure-b.mp3",
+      "duration": 5.991,
+      "sha256": "b2fe709b0471fb6b6cf9c224ccdf2bf19bdddce20d22aea302910cae765b3195",
+      "bytes": 48620
+    },
+    {
+      "id": "measure-total",
+      "text": "把甲和乙一起看成一整段。要测整段的电压，两支表笔应该放在哪里？",
+      "file": "measure-total.mp3",
+      "duration": 6.074,
+      "sha256": "2e77841029fa9bc18cf6f849bb38a198d6bcd3cea9a2c9431bbec4c499f2932f",
+      "bytes": 49388
+    },
+    {
+      "id": "decision",
+      "text": "第一组里，甲和乙恰好相同。先看看记录，想想这一次测量能说明什么。",
+      "file": "decision.mp3",
+      "duration": 6.2,
+      "sha256": "1faa0f0f9d6a740ae69f60e2c9b452b79429a04c47f133769f99191f9d188618",
+      "bytes": 50348
+    },
+    {
+      "id": "contrast",
+      "text": "刚才两只电阻相同，我们只测了这一组。接法和电源保持不变，只换掉电阻乙。你预测电压还会平分吗？",
+      "file": "contrast.mp3",
+      "sha256": "b37a14d13e992750f7a7c56d2ff21dd61f258b0512a5e0f5758fb1071d0471fc",
+      "bytes": 70124,
+      "duration": 8.673
+    },
+    {
+      "id": "compare",
+      "text": "把两组记录分开看。先比同一行的甲和乙，再把它们的读数加起来，和这一行的整体电压比一比。",
+      "file": "compare.mp3",
+      "duration": 7.883,
+      "sha256": "bb29d277496736d50796c892e55e50074f684e7f3627dd953a6ddd8528ddd6e2",
+      "bytes": 63788
+    },
+    {
+      "id": "recap",
+      "text": "回看两组记录。甲、乙两段的电压加起来，都是整体电压。串联电阻怎样分压，要看各自的阻值。阻值越大，分到的电压越大。",
+      "file": "recap.mp3",
+      "sha256": "3b48ef02fe4bcc7345e87574625e90caf4fbc5a310a4c1168351aa18129d2cf0",
+      "bytes": 89516,
+      "duration": 11.111
+    },
+    {
+      "id": "fault-normal",
+      "text": "先看电阻乙完好时的情况。开关已经闭合，电流能通过乙。表笔接在乙的两端，看看主回路的电流和电压表的读数。",
+      "file": "fault-normal.mp3",
+      "duration": 10.182,
+      "sha256": "b4edf010c93903885507a4d0fe6265c1e4afee457923d32b5cd3c3ac05ba0089",
+      "bytes": 82220
+    },
+    {
+      "id": "fault-broken",
+      "text": "现在乙的内部出现了缺口，整条串联回路都断了，电流变为零。表笔还接在乙的两端，看看电压表指向哪里。",
+      "file": "fault-broken.mp3",
+      "sha256": "6ee9ef7ed2a08156b81bd873351399afbd0ae083288c127a8803c62e41ba366e",
+      "bytes": 75500,
+      "duration": 9.346
+    },
+    {
+      "id": "fault-healthy",
+      "text": "开关保持闭合，乙的缺口也还在。现在把表笔移到完好的甲两端。比较一下，甲和乙两端的电压各是多少？",
+      "file": "fault-healthy.mp3",
+      "sha256": "7d0655c6d7d5097af6209620986b43874325f9a932488043ea93f3dd2fe1ac97",
+      "bytes": 73196,
+      "duration": 9.056
+    },
+    {
+      "id": "fault-explain",
+      "text": "在这条串联电路里，电源正常，只有一只电阻断路。整条回路的电流为零，完好电阻两端的电压为零，断口两端的电压等于电源电压。",
+      "file": "fault-explain.mp3",
+      "sha256": "0fbf5e5f013067a37564023be36c0e336d85d529977f983a506cd2f51d2fc94d",
+      "bytes": 86444,
+      "duration": 10.728
+    },
+    {
+      "id": "challenge",
+      "text": "接下来独立读图。先看两支表笔接在哪里，认清现在测的是谁，然后看看题目要你找谁。",
+      "file": "challenge.mp3",
+      "sha256": "7e08bb62889004d08d1c7b4cce438db3c8e94fd62ac6542f5dbacc9f6cca24bd",
+      "bytes": 61100,
+      "duration": 7.546
+    }
+  ]
+}

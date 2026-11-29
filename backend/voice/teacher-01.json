@@ -1,0 +1,19 @@
+{
+  "voice": "teacher-01",
+  "profile": {
+    "pipeline": 1,
+    "generator": "IndexTTS 2.5",
+    "locale": "zh-CN",
+    "referenceSHA256": "8702467b9b3c83a16bead578e131c4388b3ef82aeff861bd336e622a9ae8a511",
+    "configSHA256": "18adf417be3e8f5e2e48e30f7420c719170a6870619436250f360d626877870e",
+    "localModelMetadataSHA256": "e3a761a6d61664c120f9d02eaad56435c0e130c1e7e7d73322374b6f61edbccd",
+    "inferenceCodeSHA256": "cffd1c7f1d809cd564e808570b17b3af3a1a75ba8d363de5c8fe3c089877a2d7",
+    "durationFactor": 1.05,
+    "emotion": null,
+    "intervalSilence": 350,
+    "bf16": false,
+    "cudaKernel": false,
+    "encoding": "mono 24kHz MP3 64kbps; loudnorm I=-19 TP=-2 LRA=9",
+    "device": "cpu"
+  }
+}

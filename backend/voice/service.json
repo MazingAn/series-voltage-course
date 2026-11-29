@@ -1,0 +1,5 @@
+{
+  "port": 8138,
+  "unit": "series-voltage-xiaozhi",
+  "indexTtsRoot": "/home/andy/apps/index-tts"
+}

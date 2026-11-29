@@ -1,0 +1,186 @@
+{
+  "lesson": "series-voltage",
+  "locale": "zh-CN",
+  "voice": "teacher-01",
+  "generator": "IndexTTS 2.5",
+  "profile": {
+    "pipeline": 1,
+    "generator": "IndexTTS 2.5",
+    "locale": "zh-CN",
+    "referenceSHA256": "8702467b9b3c83a16bead578e131c4388b3ef82aeff861bd336e622a9ae8a511",
+    "configSHA256": "18adf417be3e8f5e2e48e30f7420c719170a6870619436250f360d626877870e",
+    "localModelMetadataSHA256": "e3a761a6d61664c120f9d02eaad56435c0e130c1e7e7d73322374b6f61edbccd",
+    "inferenceCodeSHA256": "cffd1c7f1d809cd564e808570b17b3af3a1a75ba8d363de5c8fe3c089877a2d7",
+    "durationFactor": 1.05,
+    "emotion": null,
+    "intervalSilence": 350,
+    "bf16": false,
+    "cudaKernel": false,
+    "encoding": "mono 24kHz MP3 64kbps; loudnorm I=-19 TP=-2 LRA=9",
+    "device": "cpu"
+  },
+  "notice": "../voice/NOTICE.txt",
+  "license": "../voice/MODEL-LICENSE.txt",
+  "clips": [
+    {
+      "id": "ends-ok",
+      "text": "找对了！这两个接点之间只夹着甲。",
+      "file": "ends-ok.mp3",
+      "duration": 3.855,
+      "bytes": 31532,
+      "sha256": "d03f3a758a27baf15beb428ce97b2656f4121c2af2802203635f9eaaf10d07df"
+    },
+    {
+      "id": "ends-wide",
+      "text": "再看一次，你选的这段把乙也包括进去了。沿甲的另一根引脚找找看。",
+      "file": "ends-wide.mp3",
+      "duration": 6.074,
+      "bytes": 49388,
+      "sha256": "3cd8177125e1913a5f6e2493fffbc13047810b16507051952dfc372dedeca47b"
+    },
+    {
+      "id": "ends-other",
+      "text": "你刚才圈住了乙。这次要测甲，从甲的引脚往外找。",
+      "file": "ends-other.mp3",
+      "duration": 4.946,
+      "bytes": 40364,
+      "sha256": "03cb10f7fbf6d7a39e5f673302cd2b21787c8b8302729046225ea702e3245348"
+    },
+    {
+      "id": "wires-ok",
+      "text": "表笔接对了。合上开关，看指针停在哪里。",
+      "file": "wires-ok.mp3",
+      "duration": 4.528,
+      "bytes": 36908,
+      "sha256": "69810ad48a6ae4ae572af9c52f09ab4a28ec70f913450ae08b9d18bc7317537a"
+    },
+    {
+      "id": "reversed",
+      "text": "两端找对了。再看正负方向，靠电源正极的一端应该接红表笔。",
+      "file": "reversed.mp3",
+      "duration": 6.281,
+      "bytes": 50924,
+      "sha256": "9fc92ce09cb043b24f3903eed4029259711bf28259c730928fd8e50df411056e"
+    },
+    {
+      "id": "span",
+      "text": "顺着两支表笔看，中间夹着的是这次要测的那一段吗？",
+      "file": "span.mp3",
+      "duration": 4.818,
+      "bytes": 39212,
+      "sha256": "74fd0a58ceb9b8c3769dbe131f7a0017215eaf766b2aadef28d846e89b1575b7"
+    },
+    {
+      "id": "read-ok",
+      "text": "读对了！这次的电压已经记进实验记录。",
+      "file": "read-ok.mp3",
+      "duration": 4.064,
+      "bytes": 33260,
+      "sha256": "065e195041de78602d4d356e939fd509015f18639f529d70e3d28ffaa2b79df6"
+    },
+    {
+      "id": "read-retry",
+      "text": "再看看表盘。先找指针左边的整数，再往右数小格。",
+      "file": "read-retry.mp3",
+      "duration": 5.236,
+      "bytes": 42668,
+      "sha256": "ebb9a4f3c5614b9bbcd3bef59e464b4a39da814f469d00421e5b37e03ccf8a36"
+    },
+    {
+      "id": "evidence-ok",
+      "text": "对，你选的说法有实验依据。",
+      "file": "evidence-ok.mp3",
+      "duration": 3.344,
+      "bytes": 27500,
+      "sha256": "87511abae843ef16afc4aee2ca3a5ce27042fb8ca44cf9acc70e0d48ca0af79a"
+    },
+    {
+      "id": "evidence-retry",
+      "text": "回到图和记录里，找一条能检验这个说法的证据。",
+      "file": "evidence-retry.mp3",
+      "duration": 4.528,
+      "bytes": 36908,
+      "sha256": "57e4e7c3fb26f7c45366abf74998b3eedbd8b014cd8bc0cdd8cbd7ad67aae706"
+    },
+    {
+      "id": "predict-ok",
+      "text": "算对了！指针的读数和你的答案一致。",
+      "file": "predict-ok.mp3",
+      "duration": 3.646,
+      "bytes": 29804,
+      "sha256": "9f344eefbb4aa1e2975d83d002794ea1e451de74f3b7ef0781d074271a0c5d44"
+    },
+    {
+      "id": "predict-retry",
+      "text": "预测和实测还差一点。再比较两段电压和整体电压。",
+      "file": "predict-retry.mp3",
+      "duration": 4.899,
+      "bytes": 39980,
+      "sha256": "d058272816235dcf077dffe16b1a8cdd0645f98a3de02bfef971f206919597ff"
+    },
+    {
+      "id": "path-retry",
+      "text": "从电源出发沿线走，看看途中有没有岔路。",
+      "file": "path-retry.mp3",
+      "duration": 4.098,
+      "bytes": 33452,
+      "sha256": "786ca0ed58041b2fd0177244c103fb324bcecb41715aed175c4f5b0baace5184"
+    },
+    {
+      "id": "fault-retry",
+      "text": "只断了一处。比较甲和乙各自的电压，哪一处承担了全部电源电压？",
+      "file": "fault-retry.mp3",
+      "duration": 5.944,
+      "bytes": 48236,
+      "sha256": "436577e06a796602a424e1928ecbcf1f81067295ad177e66fea0aa2a9fe41776"
+    },
+    {
+      "id": "win",
+      "text": "四关全部通过！你会读表、推算电压，也会用测量结果找出断路了。",
+      "file": "win.mp3",
+      "duration": 5.863,
+      "bytes": 47660,
+      "sha256": "7fe631fb3f597a6eac4b5da96dbede90947c96df3ca02f1e31a50dec58150e8e"
+    },
+    {
+      "id": "same-node",
+      "text": "两支表笔落在了同一个接点。想测电阻两端，还要找到另一端。",
+      "file": "same-node.mp3",
+      "duration": 5.492,
+      "bytes": 44588,
+      "sha256": "a94f2e3ec2296ab37bd888f3dc05c6d06f5aa761c24dd89e98f16f0e218a1ad1"
+    },
+    {
+      "id": "drop-miss",
+      "text": "线头还没碰到接点。按住线头，拖到圆点亮起来再松手。",
+      "file": "drop-miss.mp3",
+      "duration": 5.399,
+      "bytes": 43820,
+      "sha256": "2cf9907d7c29b295bf71d78ada695ba02a2b61fba8e7c9b2b6dc3ac33a60b113"
+    },
+    {
+      "id": "enter-number",
+      "text": "先在输入框里写一个电压数值，单位已经标好了。",
+      "file": "enter-number.mp3",
+      "duration": 4.274,
+      "bytes": 34988,
+      "sha256": "5cdf1e2a048c2272ecc3de2a910fe7f914b4f83b1c84a6e13e0cd9562744680b"
+    },
+    {
+      "id": "range",
+      "text": "先看量程。这块表最大只能读到三伏，沿指针重新数一遍。",
+      "file": "range.mp3",
+      "duration": 5.735,
+      "bytes": 46508,
+      "sha256": "1e035523ed6e9dac58d4b5ddb1b439a66117638b48771cbe75b27b9acba3ba4b"
+    },
+    {
+      "id": "fault-loop",
+      "text": "看看甲的内部，它还是连通的。整条串联回路只要断开一处，各处的电流都会变为零。",
+      "file": "fault-loop.mp3",
+      "duration": 7.546,
+      "bytes": 61100,
+      "sha256": "89304b7c0c7d69825230ee83345fdd715ec5558317002777bdd7b77bc2faf982"
+    }
+  ]
+}

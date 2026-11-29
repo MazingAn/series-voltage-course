@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ef"><title>小知试播室 · 物理实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#243d38;--muted:#54685f;--green:#155343;--stroke:#d7ddd1;--paper:#fbfaf4}
+body{margin:0;background:#f6f5ee;color:var(--ink);font-family:"Microsoft YaHei UI",PingFang SC,system-ui,sans-serif}
+button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible+span,textarea:focus-visible{outline:3px solid #d98432;outline-offset:4px}
+svg.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{width:min(1424px,100%);margin:auto;padding:clamp(18px,3vw,47px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,2vw,32px)}
+.brand{display:flex;align-items:center;gap:13px}.mark{width:43px;height:43px;border-radius:13px;background:#204f41;color:#f8d997;display:grid;place-items:center}.mark .icon{width:29px;height:29px}
+h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(27px,2.4vw,37px);letter-spacing:.035em;margin:0;font-weight:700}
+.service{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.lamp{width:8px;height:8px;border-radius:50%;background:#bc9148}.service[data-state="ready"] .lamp{background:#398362}.service[data-state="error"] .lamp{background:#b56040}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);gap:clamp(18px,2.2vw,34px);align-items:stretch}
+.scene{margin:0;background:#88988a url("./studio.webp") center 51%/cover no-repeat;position:relative;min-height:510px;height:clamp(510px,66vh,680px);border-radius:23px;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #16392a19,0 6px 22px #49493810}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#26392d30,transparent 23%,transparent 54%,#243a3280 100%)}
+.location{position:absolute;z-index:1;left:22px;top:21px;display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:24px;color:white;background:#243c33d9;font-size:12px;letter-spacing:.1em}
+.location .icon{width:15px;height:15px}
+#portrait{position:absolute;right:-3%;bottom:4.5%;width:min(91%,590px);height:89%;filter:drop-shadow(2px 5px 4px #26382c38)}
+.dialogue{position:absolute;z-index:2;bottom:21px;left:20px;right:20px;margin:0;padding:20px 22px 16px;border-radius:3px 14px 14px 14px;border:1px solid #f8f4dc;background:#fffdf1f7;box-shadow:0 5px 18px #263a3338;min-height:79px}
+.name{position:absolute;left:-1px;top:0;transform:translateY(-100%);background:#245444;color:#fff9e4;border-radius:9px 9px 0 0;padding:4px 17px;font-size:14px;font-weight:700;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.wave{height:12px;display:none;align-items:center;gap:2px}.wave i{background:#f5cf83;width:2px;height:9px}.wave i:nth-child(2){height:13px}.wave i:nth-child(3){height:6px}.scene[data-playing="true"] .wave{display:flex}
+#dialogue-line{font-size:clamp(15px,1.2vw,18px);line-height:1.7;letter-spacing:.02em;overflow-wrap:anywhere;max-height:4.9em;overflow-y:auto;margin:0;color:#2a3d32}
+.panel{background:var(--paper);border:1px solid var(--stroke);border-radius:23px;padding:clamp(18px,2.3vw,34px);display:flex;flex-direction:column;gap:21px}
+.headrow,.fieldrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:clamp(19px,1.55vw,24px);letter-spacing:.015em;margin:0}
+.sample{border:0;background:transparent;color:#466959;display:flex;gap:5px;align-items:center;font-size:12px;padding:7px 0 7px 7px}.sample .icon{width:15px;height:15px}
+.fieldrow{margin:3px 0 9px}.label,legend{font-weight:650;font-size:14px}.counter{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+textarea{width:100%;height:clamp(98px,13.5vh,145px);padding:12px 14px;border-radius:10px;border:1px solid #acbbac;background:#fffef9;color:var(--ink);font-size:15px;line-height:1.75;resize:vertical;display:block}
+fieldset{padding:0;margin:0;border:0;min-width:0}legend{padding:0;margin:0 0 10px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{min-width:0;position:relative;cursor:pointer}.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{padding:12px 9px;display:flex;align-items:center;gap:9px;border:1px solid #d4dbd0;border-radius:10px;background:#fffef8;color:#465c50;font-size:14px}
+.choice input:checked+span{color:#214f3e;background:#e2ecdf;border:1px solid #507b63;font-weight:700;box-shadow:inset 0 0 0 1px #507b6338}.choice span:after{content:"";width:9px;height:9px;border:1px solid #b8c5b8;border-radius:50%;margin-left:auto;flex:none}.choice input:checked+span:after{background:#307452;border-color:#307452;box-shadow:inset 0 0 0 2px #e2ecdf}
+.actions{margin-top:auto;padding-top:13px;border-top:1px solid var(--stroke)}
+.primary,.local-link{width:100%;border:0;border-radius:11px;min-height:47px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:650;text-decoration:none}.primary:hover,.local-link:hover{background:#0d4638}.primary:disabled{background:#6a7e71}.primary .icon{width:17px;height:17px}.primary[data-busy="true"]{background:#374f40}
+.hint{color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0 0;min-height:1.7em}.hint[data-error="true"]{color:#943e2b}
+[hidden]{display:none!important}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1.38fr) minmax(285px,1fr);gap:15px}.shell{padding:20px}.panel{padding:19px;gap:17px}.scene{min-height:492px;height:61vh}.dialogue{left:14px;right:14px;bottom:14px;padding:13px 14px;min-height:70px}#portrait{width:110%;right:-10%}.choice span{gap:5px}}
+@media(max-width:690px){.shell{padding:15px 14px 22px}header{margin-bottom:14px}.mark{width:35px;height:35px;border-radius:11px}.mark .icon{width:24px;height:24px}.brand{gap:8px}h1{font-size:25px}.service{font-size:11px;gap:5px}main{display:flex;flex-direction:column;gap:12px}.scene{height:clamp(232px,36svh,340px);min-height:0;border-radius:16px;background-position:center 48%}.location{top:11px;left:12px;font-size:11px;padding:5px 10px}#portrait{height:98%;width:76%;right:-3%;bottom:0}.dialogue{min-height:auto;right:auto;max-width:53%;bottom:13px;left:11px;padding:9px 11px;border-radius:2px 10px 10px 10px}.name{font-size:12px;padding:3px 10px}#dialogue-line{font-size:13px;line-height:1.6;max-height:6.3em}.panel{padding:16px;border-radius:16px;gap:13px}textarea{height:76px;font-size:16px;padding:8px 11px}.choice span{padding:9px}.actions{padding-top:12px}.hint{margin-top:6px}.primary,.local-link{min-height:44px}.choices{gap:7px}}
+@media(prefers-reduced-motion:no-preference){.scene[data-playing="true"] .wave i{animation:audio .7s ease-in-out infinite alternate}.scene .wave i:nth-child(2){animation-delay:-.3s}.scene .wave i:nth-child(3){animation-delay:-.5s}@keyframes audio{to{transform:scaleY(.4)}}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 32 32"><path d="M4 17c0-9 11-15 19-11 8 4 4 15-4 18-6 2-12 1-15-2l1 5 7-3"/><path d="m12 11 1.7 3.7 4 1.3-4 1.5-1.7 3.7-1.4-3.7L7 16l3.6-1.3zM22 8v6m-3-3h6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 4-7 11-7 11S5 14 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v13c-4-1-6 0-9 2-3-2-5-3-9-2zM12 7v13"/></symbol>
+<symbol id="success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M9 17c0-3-3.5-4.5-3.5-8a6.5 6.5 0 0 1 13 0c0 3.5-3.5 5-3.5 8zM9.5 20h5m-4-9 1.5 2 1.5-2"/></symbol>
+<symbol id="victory" viewBox="0 0 24 24"><path d="m11 3 2.6 5.8L20 10l-4.7 4.6.9 6.4-5.2-3.2-5.5 3.1 1-6.4L2 10l6.2-1.2zM19 2v4m-2-2h4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8a1 1 0 0 1 1.5-.9l13 8.2a1.1 1.1 0 0 1 0 1.8l-13 8.2A1 1 0 0 1 6 20z"/></symbol>
+<symbol id="stop-icon" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<div class="shell">
+<header><div class="brand"><span class="mark"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg></span><h1>小知试播室</h1></div>
+<div class="service" id="service"><span class="lamp"></span><span id="connection">连接本机声线中</span></div></header>
+<main>
+<figure class="scene" id="scene" aria-label="实验室里的小知">
+<span class="location"><svg class="icon"><use href="#pin"/></svg>物理实验室</span>
+<div id="portrait"></div><figcaption class="dialogue"><span class="name">小知<span class="wave" aria-hidden="true"><i></i><i></i><i></i></span></span><p id="dialogue-line"></p></figcaption></figure>
+<form class="panel" id="editor">
+<div class="headrow"><h2>对白试播</h2><button class="sample" type="button" id="sample"><svg class="icon"><use href="#volume"/></svg>试听课上原声</button></div>
+<div><div class="fieldrow"><label for="line" class="label">输入台词</label><span class="counter" id="counter"></span></div>
+<textarea id="line" maxlength="240" placeholder="写一句你想让小知说的话…" required>先看甲的两根引脚，我们一起找出它的两个接点。</textarea></div>
+<fieldset><legend>选择动作</legend><div class="choices">
+<label class="choice"><input type="radio" name="gesture" value="talk" checked><span><svg class="icon" aria-hidden="true"><use href="#talk"/></svg>讲解</span></label>
+<label class="choice"><input type="radio" name="gesture" value="success" ><span><svg class="icon" aria-hidden="true"><use href="#success"/></svg>肯定</span></label>
+<label class="choice"><input type="radio" name="gesture" value="retry" ><span><svg class="icon" aria-hidden="true"><use href="#retry"/></svg>提示</span></label>
+<label class="choice"><input type="radio" name="gesture" value="victory" ><span><svg class="icon" aria-hidden="true"><use href="#victory"/></svg>庆祝</span></label>
+</div></fieldset>
+<div class="actions"><button type="submit" class="primary" id="submit"><svg class="icon" aria-hidden="true"><use id="action-icon" href="#play"/></svg><span id="action-text">让小知说出来</span></button>
+<a href="http://127.0.0.1:{VOICE_PORT}/" class="local-link" id="open-local" hidden>打开本机试播室 ↗</a>
+<p class="hint" id="hint"><span id="status" role="status" aria-live="polite"></span><span id="elapsed" aria-hidden="true"></span></p></div>
+</form></main></div>
+<script src="./digital-human.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const example = "{EXAMPLE_AUDIO}";
+const {createDigitalHuman, createLocalVoice} = PhysicalTeachDigitalHuman;
+const form=$('editor'), line=$('line'), status=$('status'), submit=$('submit');
+const local = ['127.0.0.1','localhost'].includes(location.hostname) && location.port === $('open-local').port;
+const requestVoice = createLocalVoice();
+let cached = null, busy = '', ticket = 0, clock = 0;
+const human = createDigitalHuman($('portrait'), {synthesize:async ({text,signal}) => {
+  if (cached?.text === text) return cached.audio;
+  const audio = await requestVoice({text,signal});
+  if (!signal.aborted) cached = {text,audio};
+  return audio;
+}});
+const gesture = () => form.elements.gesture.value;
+const report = (message, error=false) => {status.textContent=message;$('hint').dataset.error=String(error);};
+const defaultHint = '新台词首次合成约需几十秒，再播同一句会更快。';
+const serviceHint = '先双击「启动小知.cmd」，再打开本机试播室。';
+function update() {
+  if (busy === 'generating' && !clock) {
+    const started = performance.now();
+    clock = setInterval(()=>{$('elapsed').textContent='　'+Math.floor((performance.now()-started)/1000)+' 秒';},1000);
+  } else if (busy !== 'generating' && clock) {
+    clearInterval(clock); clock=0; $('elapsed').textContent='';
+  }
+  $('counter').textContent = line.value.length + ' / 240';
+  if (!busy) $('dialogue-line').textContent = line.value.trim() || '等你写下第一句台词。';
+  submit.disabled = !busy && (!line.value.trim() || !local);
+  submit.hidden = !local && !busy; $('open-local').hidden = local || Boolean(busy);
+  $('action-icon').setAttribute('href', busy ? '#stop-icon' : '#play');
+  $('action-text').textContent = busy === 'generating' ? '取消本次试播' : busy ? '停止播放' : '让小知说出来';
+  submit.dataset.busy = String(Boolean(busy));
+}
+function stop() {
+  ticket++; human.stop(); busy=''; human.react(gesture(),{hold:true}); update(); report('已停止，可以修改台词或动作。');
+}
+async function play(sample=false) {
+  if (busy) stop();
+  const text = sample ? example.text : line.value.trim();
+  if (!text) {line.focus();return;}
+  const id=++ticket, pose=sample?'success':gesture();
+  busy = sample || cached?.text === text ? 'starting' : 'generating';
+  $('dialogue-line').textContent=text;
+  report(busy==='generating' ? '正在用课上的声线合成，首次生成请稍候…' : '正在准备播放…'); update();
+  try {
+    const result=await human.speak({text,src:sample?example.src:undefined,gesture:pose});
+    if (id!==ticket) return;
+    if (result==='ended') report(sample?'课上原声试听完毕。':'播放完毕，可以换一句台词或换个动作。');
+  } catch(error) {
+    if (id!==ticket) return;
+    report(error.name==='NotAllowedError' ? '语音已就绪，请再点一次播放。' :
+      error instanceof TypeError ? '暂时连不上本机配音，请双击「启动小知.cmd」后重试。' : error.message,true);
+  } finally {
+    if(id===ticket) {busy='';human.react(gesture(),{hold:true});update();}
+  }
+}
+human.element.addEventListener('digitalhumanchange', e=>{
+  $('scene').dataset.playing=String(e.detail.speaking);
+  if(busy && e.detail.speaking){busy='playing';report('小知正在说话…');update();}
+});
+form.addEventListener('submit',e=>{e.preventDefault();if(busy) stop();else if(local) play();});
+line.addEventListener('input',()=>{if(busy) stop();update();report(local?defaultHint:serviceHint);});
+line.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey) && e.key==='Enter' && !e.isComposing){e.preventDefault();if(!busy && local && line.value.trim()) play();}});
+form.addEventListener('change',e=>{if(e.target.name==='gesture'){if(busy) stop();human.react(gesture(),{hold:true});update();}});
+$('sample').addEventListener('click',()=>play(true));
+async function connection() {
+  if(!local){$('connection').textContent='离线预览';report(serviceHint);return;}
+  try {
+    const r=await fetch('/api/voice/status',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+    if(!r.ok) throw new Error();
+    const state=await r.json();
+    if(state.service!=='xiaozhi-local-voice') throw new Error();
+    $('service').dataset.state=state.state;
+    $('connection').textContent=({ready:'课上声线已就绪',loading:'本机声线预热中',error:'声线服务异常'})[state.state] || '连接本机声线中';
+    if (state.state!=='ready') setTimeout(connection,4000);
+  } catch { $('service').dataset.state='error';$('connection').textContent='本机声线未连接'; setTimeout(connection,5000); }
+}
+window.addEventListener('pagehide',()=>human.stop());
+human.react(gesture(),{hold:true});update();report(defaultHint);connection();
+</script>
+<!-- audio-notice -->
+</body></html>

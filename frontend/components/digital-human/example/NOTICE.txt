@@ -1,0 +1,8 @@
+Chinese narration written for the series-voltage classroom and synthesized locally with IndexTTS 2.5.
+Model copyright: bilibili. The accompanying MODEL-LICENSE.txt is copied from the local model distribution.
+Model source: https://huggingface.co/IndexTeam/IndexTTS-2.5
+Project: https://github.com/index-tts/index-tts
+Voice: course teacher-01; supplied project example examples/voice_09.wav.
+Reference SHA-256: 8702467b9b3c83a16bead578e131c4388b3ef82aeff861bd336e622a9ae8a511
+Any modifications made to the original model in this Derivative Work are not endorsed, warranted, or guaranteed by the original right-holder of the original model, and the original right-holder disclaims all liability related to this Derivative Work.
+The reference waveform and model weights are not distributed with these recordings.

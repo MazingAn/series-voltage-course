@@ -1,0 +1,21 @@
+{
+  "name": "series-voltage-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/preview.mjs",
+    "check:course": "node backend/authoring/check-course.mjs",
+    "build": "npm run check:course && node frontend/components/digital-human/build.mjs && node backend/authoring/build-offline.mjs",
+    "test": "node --test \"backend/*.test.mjs\" \"backend/authoring/*.test.mjs\" \"frontend/components/*/*.test.mjs\" frontend/classroom/challenge-game.test.mjs",
+    "test:classroom": "python tests/verify-class.py",
+    "pack:character": "node frontend/components/digital-human/build.mjs && python backend/authoring/pack-character.py"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "esbuild": "0.28.2"
+  },
+  "version": "1.0.0"
+}

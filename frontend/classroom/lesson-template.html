@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171c22"><title>串联电压一定平分吗？ · 知行力学</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./lesson.css"><link rel="stylesheet" href="../components/analog-voltmeter/style.css"><link rel="stylesheet" href="./bench.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 19h5l4.4-10 5.2 15 4.4-11 2.2 6H28" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>知行力学</div>
+  <div class="course-context"><span class="mast-course">初三物理</span><h1 id="lesson-name">串联电压一定平分吗？</h1></div>
+  <div class="mast-tools">
+    <button id="mode-link" class="quiet" type="button" hidden>回看示范</button>
+    <button class="quiet sound-control" id="sound" type="button" aria-label="操作音效" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><g class="sound-waves"><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9.2 9.2 0 0 1 0 13"/></g><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg>
+      <span>音效开</span>
+    </button>
+    <button class="quiet" id="reset" type="button" aria-label="重新开始" title="重新开始"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.8 9a8.2 8.2 0 1 1 .6 7.7M3.8 3.8V9h5.4"/></svg><span>重新开始</span></button>
+  </div></div></header>
+<main class="page">
+  <div class="workspace">
+    <div class="scene"><div class="scene-inner">
+    <section class="guide" aria-labelledby="task-title"><div class="eyeline" id="phase"></div><h2 id="task-title" tabindex="-1"></h2><p id="purpose"></p>
+      <figure id="fault-detail" hidden><figcaption>乙的内部放大示意</figcaption><div><span class="fault-lens"><span id="fault-drawing"></span><video id="fault-film" playsinline preload="metadata" hidden aria-label="乙的内部导电路径演示"></video></span><span id="fault-state"></span></div><small id="fault-current"></small></figure>
+      <div id="lesson-player" role="group" aria-label="教师讲解播放控制" hidden>
+        <button id="media-toggle" type="button"><span aria-hidden="true" id="media-icon">▶</span><span id="media-label">播放讲解</span></button>
+        <input id="media-seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="讲解进度">
+        <span id="media-time"></span><button id="media-replay" type="button" title="从头重播" aria-label="从头重播">↺</button>
+      </div><div role="status" id="media-message"></div>
+    </section>
+    <section class="apparatus" aria-labelledby="bench-title">
+      <div class="bench-frame">
+        <div class="panel-head"><h2 id="bench-title">仿真电路实验台</h2><span id="circuit-state"></span></div>
+        <div class="bench-surface"><div id="bench"></div><video id="specimen-film" playsinline preload="metadata" hidden aria-label="电阻两端特写演示"></video></div>
+      </div>
+      <div id="guide-home">
+        <aside id="guide-dock" aria-label="实验搭档小知">
+          <div class="guide-dock-inner">
+            <div class="guide-portrait" id="guide-portrait"></div>
+            <div class="guide-dialogue">
+              <div class="guide-byline"><strong>小知</strong><span id="guide-state">实验搭档</span></div>
+              <p id="guide-line" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="guide-tools" role="group" aria-label="小知的语音与台词">
+              <button type="button" id="guide-mute" aria-pressed="true" aria-label="向导语音" title="关闭向导语音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-4v12l-5-4H3z"/><path class="audible" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>
+              <button type="button" id="guide-script" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v14H9l-5 3zM8 9h8M8 13h5"/></svg>台词本</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    </div></div>
+    <div class="deck"><div class="deck-inner">
+      <nav class="course-path" aria-label="课程进度"><ol id="steps" aria-label="学习进度"></ol></nav>
+      <section class="actions" aria-label="当前操作"><div class="next-cue" id="cue" aria-live="polite"></div><div id="action-content"></div><div id="feedback" role="status" aria-live="polite"></div></section>
+      <section class="notebook" id="notes" aria-labelledby="notes-title"><div class="notes-head"><h2 id="notes-title">我的实验记录</h2><span id="record-count"></span></div><div id="records"></div></section>
+    </div></div>
+  </div>
+</main>
+<dialog id="script-dialog" aria-labelledby="script-title"><div class="script-head"><div><p>实验搭档 · 小知</p><h2 id="script-title">台词本</h2></div><form method="dialog"><button aria-label="关闭台词本" autofocus>×</button></form></div>
+  <div class="script-nav" role="group" aria-label="台词类别"><button type="button" data-lines="lesson" aria-pressed="true">课程讲解</button><button type="button" data-lines="reaction" aria-pressed="false">操作反馈</button></div>
+  <div id="script-lines"></div><p id="script-status" role="status"></p>
+</dialog>
+<template id="specimen-template">
+  <div class="ends-example">
+    <figure class="specimen"><img src="../../course/resistor-study.webp" alt="一只横放的白瓷电阻，左端和右端各伸出一根金属引脚。"><button type="button" class="pin-label left" data-film-side="left" aria-label="播放左端引脚特写"><span>左端引脚</span></button><button type="button" class="pin-label right" data-film-side="right" aria-label="播放右端引脚特写"><span>右端引脚</span></button></figure>
+  </div>
+</template>
+<template id="locate-template">
+  <div class="ends-circuit">
+    <svg class="svb-diagram" viewBox="0 0 480 150" role="img" aria-label="串联电路。下方从左向右依次是接点 A、电阻甲、接点 B、电阻乙、接点 C。"></svg>
+    <div class="ends-points" role="group" aria-label="在电路中标出甲的两个接点"></div>
+  </div>
+  <div class="ends-status" role="status"></div>
+</template>
+<dialog id="reset-dialog"><form method="dialog"><h2>要从头开始吗？</h2><p>这会清除本标签页的作答和实验记录。</p><div class="dialog-actions"><button value="no" autofocus>继续学习</button><button value="yes" class="primary">清空并重来</button></div></form></dialog>
+<dialog id="replay-dialog" aria-labelledby="replay-title"><h2 id="replay-title"></h2><p id="replay-caption"></p><div id="replay-bench"></div><form method="dialog" class="dialog-actions"><button class="primary" autofocus>回到当前任务</button></form></dialog>
+<dialog id="score-dialog" aria-labelledby="score-title"><div class="clear-medal" aria-hidden="true">✓</div><h2 id="score-title">四关挑战成功！</h2><p id="score-summary"></p><ol class="game-scorelist" id="score-list"></ol><form method="dialog" class="dialog-actions"><button value="review" autofocus>查看成绩</button><button class="primary" value="again">再挑战一组</button></form></dialog>
+<audio id="teacher-voice" preload="metadata"></audio>
+<audio id="guide-voice" preload="none"></audio>
+<script type="application/json" id="media-catalog">{}</script>
+<script type="module" src="./lesson.js"></script>
+</body>
+</html>

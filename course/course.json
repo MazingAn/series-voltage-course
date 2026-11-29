@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "series-voltage",
+  "title": "串联电压一定平分吗？",
+  "adapter": "series-voltage-v1",
+  "voiceManifests": {
+    "narration": "voice/manifest.json",
+    "feedback": "guide-voice/manifest.json"
+  },
+  "objectives": [
+    {"id":"terminals","outcome":"沿元件引脚找到被测两端，识别表笔跨过的范围和极性。"},
+    {"id":"measure","outcome":"在相应两端并联电压表，从 0–3 V 表盘读数并留下分段和整体记录。"},
+    {"id":"division","outcome":"用同阻、异阻两组证据判断何时平分，并用两段电压之和推算缺失电压。"},
+    {"id":"series-path","outcome":"沿电流路径说明两个电阻依次串联的依据。"},
+    {"id":"single-break","outcome":"在电源正常、开关闭合且只有一只串联电阻断路的条件下，用分段电压和全回路电流解释并定位断路。"}
+  ],
+  "steps": [
+    {
+      "id":"locate","title":"认识两端","objectiveIds":["terminals"],
+      "evidence":"对照实物两根引脚，沿乙找到 B、C，再独立在图上选出只包含甲的 A、B 两点。",
+      "narration":["specimen","trace-left","trace-right","locate"],"feedback":["ends-ok","ends-wide","ends-other"]
+    },
+    {
+      "id":"equal-resistors","title":"同阻测量","objectiveIds":["terminals","measure"],
+      "evidence":"在两只 30 Ω 电阻的串联电路中依次改接表笔，读表记录甲 1.5 V、乙 1.5 V、整体 3.0 V。",
+      "narration":["wire","read","measure-b","measure-total"],
+      "feedback":["drop-miss","same-node","reversed","span","wires-ok","enter-number","range","read-retry","read-ok"]
+    },
+    {
+      "id":"compare-resistors","title":"换阻再测","objectiveIds":["measure","division"],
+      "evidence":"判断仅凭同阻组能否断言总会平分，选择更换乙为 60 Ω，留下预测并测得甲 1.0 V、乙 2.0 V、整体 3.0 V。",
+      "narration":["decision","contrast","measure-b","measure-total"],
+      "feedback":["evidence-ok","evidence-retry","drop-miss","same-node","reversed","span","wires-ok","enter-number","range","read-ok","read-retry"]
+    },
+    {
+      "id":"conclude","title":"实验小结","objectiveIds":["division"],
+      "evidence":"对照两行实测记录，指出串联电阻有时平分电压，且两组中两段电压之和都等于整体电压。",
+      "narration":["compare","recap"],"feedback":["evidence-ok","evidence-retry"]
+    },
+    {
+      "id":"open-circuit","title":"认识断路","objectiveIds":["single-break"],
+      "evidence":"对照乙断路前后的 2 V 和 3 V，再测完好的甲为 0 V，解释一处断开时全回路电流为零。",
+      "narration":["fault-normal","fault-broken","fault-healthy","fault-explain"],"feedback":["fault-loop","evidence-ok"]
+    },
+    {
+      "id":"transfer","title":"课后挑战","objectiveIds":["measure","division","series-path","single-break"],
+      "evidence":"在变式中先作答再用换表读数或电路证据核对。成绩保留每关首次通过或修正后通过。",
+      "narration":["challenge"],"feedback":["enter-number","predict-ok","predict-retry","path-retry","fault-retry","evidence-ok","win"],
+      "challengeIds":["missing-part","missing-total","topology","locate-break"]
+    }
+  ],
+  "challenges": [
+    {"id":"missing-part","title":"预测乙的电压","objectiveIds":["measure","division"],"evidence":"由整体电压和甲的读数求乙，等换表到乙且指针稳定后核对。"},
+    {"id":"missing-total","title":"求整体电压","objectiveIds":["measure","division"],"evidence":"读甲、乙两段后推算整体，再用整段的实测读数核对。"},
+    {"id":"topology","title":"辨认串联","objectiveIds":["series-path"],"evidence":"比较两图，选出串联图及电流沿唯一通路依次经过两只电阻的依据。"},
+    {"id":"locate-break","title":"找出断路","objectiveIds":["single-break"],"evidence":"结合完好电阻和断路电阻两端的不同读数，定位断路并选出测量依据。"}
+  ]
+}
