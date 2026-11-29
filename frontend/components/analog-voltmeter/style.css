@@ -98,7 +98,7 @@
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   clip-path: inset(50%); overflow: hidden;
 }
-.sv-bench:has(.svb-touch:focus-visible) .svb-key-help {
+.sv-bench.svb-keyboard-help .svb-key-help {
   position: static; width: auto; height: auto; clip-path: none; overflow: visible;
   margin: 0; padding: 5px 12px; background: #eaf0e5; color: #344e41;
   font-size: 12px; line-height: 1.5;

@@ -268,11 +268,15 @@ function enableProbes(figure, state, jacks, signal) {
     probes[lead] = { wire, button, shaft, name, restLabel };
     stage.append(shaft, button);
     paint(lead, probeTip(lead, state[lead], state.terminals));
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) figure.classList.add('svb-keyboard-help');
+    }, { signal });
     button.addEventListener('blur', () => {
       if (!drag) { highlight(null); note.textContent = savedNote; }
     }, { signal });
     button.addEventListener('keydown', event => {
       if (drag || event.altKey || event.ctrlKey || event.metaKey) return;
+      figure.classList.add('svb-keyboard-help');
       const key = event.key;
       const node = shortcuts.find(id => id.toLowerCase() === key.toLowerCase());
       if (node) {
@@ -483,6 +487,8 @@ export function renderVoltmeter(container, options) {
   state.onContactChange?.(figure, state.red, state.black);
   const controller = new AbortController();
   if (state.interactive) {
+    // Keep the help row in place for this wiring step when the student switches to a mouse.
+    if (mounts.get(container)?.figure.classList.contains('svb-keyboard-help')) figure.classList.add('svb-keyboard-help');
     const help = document.createElement('p');
     help.id = id + '-keyboard';
     help.className = 'svb-key-help';
